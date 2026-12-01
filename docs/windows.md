@@ -22,6 +22,8 @@
 - `serve.mjs`：`WIN` 常數；背景服務在 Windows 用 `Start-Process` 開（`startHiddenWin()`），服務自己寫記錄檔（`run --log`）。原因：經過 Windows PowerShell 5.1 叫起來時，node 會多拿到一個可繼承的管道，用 `spawn` 開的服務會一直佔著它，呼叫端（例如在 Claude Code 裡跑更新）就一直等不到結束；開瀏覽器在 Windows 用 `rundll32 url.dll,FileProtocolHandler`；`~` 和檔名的處理認得 `\`；新增 `findClaude()`、`spawnClaude()`、`killTree()`，`startAgent()` 改叫這兩個；系統提示加一句「一律用繁體中文、台灣用語」。
 - `setup.mjs`：平台檢查放行 Windows；找 claude、檢查登入、做捷徑、開啟各有 Windows 分支；等服務起來抽成 `waitUp()`。Mac 那一段只是往內縮排，邏輯沒動。
 - `install.sh`：下載來源改成這個分支（`REPO`）。
+- `docs/images/`：README 的截圖換成繁體版頁面重截的（Windows 上截，字型和 Mac 不同）。
+- `e2e.mjs`：找得到 Windows 上的 Chrome。
 - `check.mjs`：找得到 Windows 上的 Chrome；固定用淺色模式檢查（系統開了深色模式時，顏色的檢查會對不上）。
 - `serve.mjs` 另外認 `VIBE_LEARNING_NO_OPEN`：只開服務、不開瀏覽器（`chat.mjs` 用）。
 - `SKILL.md`、`README.md`、`AGENTS.md`、`schema.md`、`docs/design.md`：加上「在對話裡學」。
