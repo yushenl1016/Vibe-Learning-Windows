@@ -95,6 +95,7 @@ Vibe Learning 的頁面和回答為什麼是現在這樣。多數是在真實使
 - **誰回答**：對話裡的 Claude 自己答，不另外叫 `claude -p`。照同一份 `answer-spec.md`，回答的樣子和網頁上一樣；對話本身就是它的記憶，學過的專案用 `chat.mjs context` 補上底稿和最近的問答。
 - **圖畫在哪**：用對話介面顯示 HTML 的工具（show_widget），沒有就做成 artifact。svg 和網頁上的是同一張：外殼把網頁的顏色名稱（`--ink`、`--marker`……）對到介面的顏色上，翻頁照網頁的規則（`data-step`、`data-say`）。這樣存進記錄的那張圖在網頁上也照樣能翻，不用畫兩套。
 - **存不存**：在桌面 App 裡存，用 `chat.mjs save` 經過本機服務存成 `data/qa/<id>.json`，和網頁自己存的一樣，網頁上打開就看得到、能接著選一段追問和複述。新主題照網頁的路開專案（`api/new`），背景照樣起標題、寫底稿。服務沒開時在背景開起來，不開瀏覽器（`VIBE_LEARNING_NO_OPEN`）。
+- **桌面 App 的聊天分頁**：它不能執行命令，叫不了 `chat.mjs`，所以另外有一個本機 MCP 伺服器 `mcp.mjs`，把同一套函式包成工具。做法也從工具拿（`vibe_learning_guide` 回傳 chat.md 和 answer-spec.md），聊天裡不用另外上傳 skill 也知道怎麼答。工具只能讀專案、存問答，不能動別的檔案。登記要改桌面 App 的設定檔，所以不在安裝時自動做，學習者要了才登記（`mcp.mjs install`，先備份）。
 - **claude.ai**：讀不到學習者的電腦，只在對話裡學、不存。`claude-ai/pack.mjs` 把 `chat.md`、`answer-spec.md` 照抄進 zip，不另外維護一份。
 - **做不到的**：在回答裡選一段來問（對話裡沒有選取），他直接打字問，存成同一個專案裡的一題，不掛備註。
 

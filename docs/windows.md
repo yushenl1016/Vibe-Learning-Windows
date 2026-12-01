@@ -14,6 +14,7 @@
 | `win/icon.ico` | `mac/icon.icns` | 捷徑的圖示 |
 | `docs/windows.md` | | 這一頁 |
 | `chat.md`、`chat.mjs` | | 在對話裡學（Mac、Windows 都能用），見 `docs/design.md`「在對話裡學」 |
+| `mcp.mjs` | | 桌面 App 聊天用的本機 MCP 伺服器，和登記到設定檔的命令 |
 | `claude-ai/` | | claude.ai 用的對話版 skill 和打包程式 |
 
 **改到原版檔案的地方**

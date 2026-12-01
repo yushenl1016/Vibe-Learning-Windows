@@ -1,6 +1,6 @@
 ---
 name: vibe-learning
-description: 開啟 Vibe Learning：一個在本機網頁裡學東西的小程式（Mac、Windows），問一句，AI 邊講邊畫一張圖講給你聽。使用者說「/vibe-learning」「開啟 Vibe Learning」「開啟學習頁」「我想學 X」「用 Vibe Learning 學 X」「在對話裡學 X」「直接在這裡教我 X」「Vibe Learning 怎麼用」「更新 Vibe Learning」「讓 Vibe Learning 能讀我電腦上的檔案」「Vibe Learning 打不開 / 報錯」「解除安裝 Vibe Learning」時使用。
+description: 開啟 Vibe Learning：一個在本機網頁裡學東西的小程式（Mac、Windows），問一句，AI 邊講邊畫一張圖講給你聽。使用者說「/vibe-learning」「開啟 Vibe Learning」「開啟學習頁」「我想學 X」「用 Vibe Learning 學 X」「在對話裡學 X」「直接在這裡教我 X」「讓 Claude 聊天也能用 Vibe Learning」「Vibe Learning 怎麼用」「更新 Vibe Learning」「讓 Vibe Learning 能讀我電腦上的檔案」「Vibe Learning 打不開 / 報錯」「解除安裝 Vibe Learning」時使用。
 ---
 
 # Vibe Learning
@@ -53,6 +53,18 @@ node -e "fetch('http://127.0.0.1:4178/api/new',{method:'POST',headers:{'Content-
 ## 在對話裡學 X
 
 他說「在對話裡學 X」「直接在這裡教我 X」「不用開網頁」，或者開了網頁以後說想在這裡接著學：不開網頁，你自己在對話裡回答、把圖畫在對話裡，每一題存進學習記錄（網頁上也看得到）。照 `$VL/chat.md` 做，第一次用先讀它。
+
+## 讓 Claude 聊天也能用
+
+他想在 Claude 桌面 App 的聊天（Chat 分頁，不是 Claude Code）裡也「在對話裡學」、而且存進學習記錄：把本機 MCP 伺服器登記到桌面 App 的設定裡。先用一句話說清：會在桌面 App 的設定檔（`claude_desktop_config.json`）加一項 `vibe-learning`，改之前自動備份；登記後聊天裡的 Claude 能讀他學過的專案、能往學習記錄裡存問答，別的檔案碰不到。他同意了：
+
+```
+node "$VL/mcp.mjs" install
+```
+
+跑完照它印的話告訴他：把桌面 App 完全關掉（Windows 系統匣、Mac 選單列裡的也結束）再開，在聊天裡說「在對話裡學 X」。想拿掉：`node "$VL/mcp.mjs" uninstall`。
+
+claude.ai 網頁讀不到這台電腦，存不了記錄；想在那裡也用，`node "$VL/claude-ai/pack.mjs"` 打包，把 `claude-ai/dist/vibe-learning-chat.zip` 上傳到 claude.ai 的「設定 → 功能 → Skills」。
 
 ## 怎麼用（講給他聽）
 

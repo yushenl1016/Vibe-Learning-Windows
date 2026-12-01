@@ -42,6 +42,7 @@
 | `answer-spec.md` | 回答格式：頁面上的 AI 每次都照它答；在對話裡學時，對話裡的 Claude 也照它答 |
 | `chat.md` | 在對話裡學：對話裡的 Claude 怎麼答、怎麼把圖畫在對話裡（一步步翻的外殼）、怎麼存進學習記錄 |
 | `chat.mjs` | `node chat.mjs list`、`context <專案>`、`save <檔案> [專案]`：在對話裡學時列專案、讀底稿和最近的問答、把一題存成 `data/qa/<id>.json`（經過本機服務，沒開就在背景開，不開瀏覽器） |
+| `mcp.mjs` | Claude 桌面 App 聊天用的本機 MCP 伺服器（stdio，沒用套件）：工具 `vibe_learning_guide`（回傳 chat.md 和 answer-spec.md）、`_list`、`_context`、`_save`，和 chat.mjs 共用同一套函式。`node mcp.mjs install` / `uninstall` 登記到 `claude_desktop_config.json`（先備份） |
 | `claude-ai/` | claude.ai 用的對話版 skill：`SKILL.md`，和 `pack.mjs`（把它和 `chat.md`、`answer-spec.md` 打包成 `dist/vibe-learning-chat.zip`，上傳到 claude.ai） |
 | `topic-spec.md` | 開題：新專案建好後，背景的 AI 照它起標題、寫底稿、想接著問的問題 |
 | `schema.md` | 資料目錄、`topic.json`、`data/qa/` 的格式 |

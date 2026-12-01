@@ -55,7 +55,7 @@ curl -fsSL https://raw.githubusercontent.com/yushenl1016/Vibe-Learning-Windows/m
 - **學**：在首頁寫一句想學的東西，按 Enter。有先後的事，圖會分幾頁，點「下一步」往下翻。
 - **追問**：哪一段沒看懂，用滑鼠選中它，點「問 Claude」。
 - **複述**：滑鼠移到回答上，點右上角的複述圖示，用自己的話講一遍。
-- **在對話裡學**：不想開網頁，在 Claude 桌面 App 的對話裡說「在對話裡學 X」。Claude 直接在對話裡答，圖畫在對話裡、能一步步翻；每一題也存進學習記錄，網頁上打開那個專案看得到。想在 claude.ai 上用，執行 `node claude-ai/pack.mjs`，把產生的 `claude-ai/dist/vibe-learning-chat.zip` 上傳到 claude.ai 的 Skills（那裡不存記錄）。
+- **在對話裡學**：不想開網頁，在 Claude 桌面 App 的對話裡說「在對話裡學 X」。Claude 直接在對話裡答，圖畫在對話裡、能一步步翻；每一題也存進學習記錄，網頁上打開那個專案看得到。想在桌面 App 的聊天（Chat 分頁）裡也這樣用、也存記錄，在 Claude Code 裡說「讓 Claude 聊天也能用 Vibe Learning」（會在桌面 App 的設定裡登記一個本機 MCP 伺服器）。想在 claude.ai 網頁上用，執行 `node claude-ai/pack.mjs`，把產生的 `claude-ai/dist/vibe-learning-chat.zip` 上傳到 claude.ai 的 Skills（那裡不存記錄）。
 
 ## 要知道的
 
