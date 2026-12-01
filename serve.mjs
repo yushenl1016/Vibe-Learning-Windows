@@ -90,6 +90,8 @@ async function open(slug) {
     }
   }
   const url = BASE + '/' + (slug ? slug + '/' : '');
+  // VIBE_LEARNING_NO_OPEN：只開服務、不開瀏覽器（chat.mjs 在對話裡存問答時用）
+  if (process.env.VIBE_LEARNING_NO_OPEN) return console.log(`Vibe Learning：${url}`);
   // Windows：交給系統的網址處理程式，不經過 cmd，網址裡有 & 也不會被拆開。
   // 不能加 windowsHide：rundll32 會把「隱藏」傳給它開的瀏覽器，瀏覽器原本沒開時，開出來的視窗看不到
   if (WIN) execFile('rundll32.exe', ['url.dll,FileProtocolHandler', url], () => {});

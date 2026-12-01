@@ -8,7 +8,7 @@
 | `settings.json` | 學習者（可選） | `{"readAnywhere": true}`：頁面上的 AI 能讀這台電腦上所有的檔案。不寫的話，只讀得到專案自己的資料夾和 `sources` 裡寫的路徑 |
 | `server.log` | 服務 | 記錄檔 |
 | `<slug>/topic.json` | 首頁開專案時服務寫，背景開題再補全 | 專案名、學習者、資料在哪、底稿、起步問題 |
-| `<slug>/data/qa/<id>.json` | 頁面寫 | 一次問答 |
+| `<slug>/data/qa/<id>.json` | 頁面寫；在對話裡學時 `chat.mjs` 寫（格式一樣） | 一次問答 |
 | `<slug>/files/` | 頁面上的 AI 寫 | 學習者讓它存下的資料（Markdown） |
 | `<slug>/media/`、`<slug>/source/` | 做課程的工具 | 只有課程專案有：筆記裡的截圖；老師的原話，一塊一份 |
 | `_course/…` | 做課程的工具 | 只有課程專案有。下劃線開頭，不算專案 |

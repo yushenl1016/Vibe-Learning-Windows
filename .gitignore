@@ -1,5 +1,7 @@
 node_modules/
 .DS_Store
 *.tmp
+# claude-ai/pack.mjs 打包出來的 zip
+claude-ai/dist/
 # 維護者自己的筆記、課程工具、舊的提交記錄：只在本機，不上傳
 local/

@@ -28,6 +28,8 @@ const chrome = process.env.CHROME || [
   '/Applications/Chromium.app/Contents/MacOS/Chromium',
   '/usr/bin/google-chrome',
   '/usr/bin/chromium',
+  // Windows
+  ...[process.env.ProgramFiles, process.env['ProgramFiles(x86)'], process.env.LOCALAPPDATA].filter(Boolean).map((d) => path.join(d, 'Google', 'Chrome', 'Application', 'chrome.exe')),
 ].find((p) => fs.existsSync(p));
 if (!chrome) {
   console.error('找不到 Chrome。裝好 Chrome，或者用環境變數 CHROME 指定路徑。');
@@ -695,7 +697,8 @@ let total = 0;
 for (const [label, size] of [['寬螢幕', '1500,900'], ['中等視窗', '1143,1000'], ['大螢幕', '2048,1100'], ['手機', '390,844']]) {
   let dom = '';
   try {
-    dom = execFileSync(chrome, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', `--window-size=${size}`, '--virtual-time-budget=20000', '--dump-dom', 'file://' + file],
+    // 固定用淺色模式檢查：下面顏色的檢查照淺色寫的，系統開了深色模式（Windows 常見）會對不上
+    dom = execFileSync(chrome, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--blink-settings=preferredColorScheme=1', `--window-size=${size}`, '--virtual-time-budget=20000', '--dump-dom', 'file://' + file],
       { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'], timeout: 120000 });
   } catch (e) {
     console.error(`${label}：Chrome 沒跑完（${e.message.split('\n')[0]}）`);

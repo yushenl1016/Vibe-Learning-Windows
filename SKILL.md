@@ -1,6 +1,6 @@
 ---
 name: vibe-learning
-description: 開啟 Vibe Learning：一個在本機網頁裡學東西的小程式（Mac、Windows），問一句，AI 邊講邊畫一張圖講給你聽。使用者說「/vibe-learning」「開啟 Vibe Learning」「開啟學習頁」「我想學 X」「用 Vibe Learning 學 X」「Vibe Learning 怎麼用」「更新 Vibe Learning」「讓 Vibe Learning 能讀我電腦上的檔案」「Vibe Learning 打不開 / 報錯」「解除安裝 Vibe Learning」時使用。
+description: 開啟 Vibe Learning：一個在本機網頁裡學東西的小程式（Mac、Windows），問一句，AI 邊講邊畫一張圖講給你聽。使用者說「/vibe-learning」「開啟 Vibe Learning」「開啟學習頁」「我想學 X」「用 Vibe Learning 學 X」「在對話裡學 X」「直接在這裡教我 X」「Vibe Learning 怎麼用」「更新 Vibe Learning」「讓 Vibe Learning 能讀我電腦上的檔案」「Vibe Learning 打不開 / 報錯」「解除安裝 Vibe Learning」時使用。
 ---
 
 # Vibe Learning
@@ -49,6 +49,10 @@ node -e "fetch('http://127.0.0.1:4178/api/new',{method:'POST',headers:{'Content-
 - Windows：`powershell -NoProfile -Command "Start-Process '<網址>'"`
 
 告訴他回答在瀏覽器裡。
+
+## 在對話裡學 X
+
+他說「在對話裡學 X」「直接在這裡教我 X」「不用開網頁」，或者開了網頁以後說想在這裡接著學：不開網頁，你自己在對話裡回答、把圖畫在對話裡，每一題存進學習記錄（網頁上也看得到）。照 `$VL/chat.md` 做，第一次用先讀它。
 
 ## 怎麼用（講給他聽）
 

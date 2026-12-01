@@ -13,12 +13,17 @@
 | `win/launch.mjs` | `.app` 裡的 launcher | 捷徑執行的檔案：開服務、開首頁，失敗時跳訊息框 |
 | `win/icon.ico` | `mac/icon.icns` | 捷徑的圖示 |
 | `docs/windows.md` | | 這一頁 |
+| `chat.md`、`chat.mjs` | | 在對話裡學（Mac、Windows 都能用），見 `docs/design.md`「在對話裡學」 |
+| `claude-ai/` | | claude.ai 用的對話版 skill 和打包程式 |
 
 **改到原版檔案的地方**
 
 - `serve.mjs`：`WIN` 常數；背景服務在 Windows 用 `Start-Process` 開（`startHiddenWin()`），服務自己寫記錄檔（`run --log`）。原因：經過 Windows PowerShell 5.1 叫起來時，node 會多拿到一個可繼承的管道，用 `spawn` 開的服務會一直佔著它，呼叫端（例如在 Claude Code 裡跑更新）就一直等不到結束；開瀏覽器在 Windows 用 `rundll32 url.dll,FileProtocolHandler`；`~` 和檔名的處理認得 `\`；新增 `findClaude()`、`spawnClaude()`、`killTree()`，`startAgent()` 改叫這兩個；系統提示加一句「一律用繁體中文、台灣用語」。
 - `setup.mjs`：平台檢查放行 Windows；找 claude、檢查登入、做捷徑、開啟各有 Windows 分支；等服務起來抽成 `waitUp()`。Mac 那一段只是往內縮排，邏輯沒動。
 - `install.sh`：下載來源改成這個分支（`REPO`）。
+- `check.mjs`：找得到 Windows 上的 Chrome；固定用淺色模式檢查（系統開了深色模式時，顏色的檢查會對不上）。
+- `serve.mjs` 另外認 `VIBE_LEARNING_NO_OPEN`：只開服務、不開瀏覽器（`chat.mjs` 用）。
+- `SKILL.md`、`README.md`、`AGENTS.md`、`schema.md`、`docs/design.md`：加上「在對話裡學」。
 - `SKILL.md`、`README.md`、`AGENTS.md`、`package.json`：加上 Windows 的說明。
 - 全部的中文：簡體轉繁體、改成台灣用語（專案、檔案、資料夾、捷徑、記錄檔、連接埠……）。程式碼本身沒有因為這件事改動，改的只有中文字。
 
@@ -77,9 +82,12 @@
 3. **服務**（延續上一步的環境變數）
 
    ```
+   Remove-Item Env:VIBE_LEARNING_NO_OPEN
    node "$T\skill\serve.mjs"
    curl.exe -s --noproxy '*' http://127.0.0.1:4188/__vl
    ```
+
+   （第一行：上一步為了不開瀏覽器設了 `VIBE_LEARNING_NO_OPEN`，`serve.mjs` 也認它，留著的話這一步就不會開首頁。）
 
    瀏覽器要開出首頁（繁體），第二行要回一段有 `"app":"vibe-learning"` 的 JSON。確認沒有多出一個黑色視窗。
 

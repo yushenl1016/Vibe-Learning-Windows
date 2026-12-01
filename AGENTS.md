@@ -39,7 +39,10 @@
 | `render.mjs` | 現場把 `topic.json` 和回答格式填進 `template.html`；首頁的專案列表；檢查一個專案的資料格式 |
 | `template.html` | 學習頁，所有專案共用，不為某個專案改它。AI 畫的 SVG 在這裡清理（去掉腳本和外部資源、給 id 加字首）後放進頁面 |
 | `home.html` | 首頁：開新專案、學過的專案、收進來的思維模型 |
-| `answer-spec.md` | 回答格式：頁面上的 AI 每次都照它答 |
+| `answer-spec.md` | 回答格式：頁面上的 AI 每次都照它答；在對話裡學時，對話裡的 Claude 也照它答 |
+| `chat.md` | 在對話裡學：對話裡的 Claude 怎麼答、怎麼把圖畫在對話裡（一步步翻的外殼）、怎麼存進學習記錄 |
+| `chat.mjs` | `node chat.mjs list`、`context <專案>`、`save <檔案> [專案]`：在對話裡學時列專案、讀底稿和最近的問答、把一題存成 `data/qa/<id>.json`（經過本機服務，沒開就在背景開，不開瀏覽器） |
+| `claude-ai/` | claude.ai 用的對話版 skill：`SKILL.md`，和 `pack.mjs`（把它和 `chat.md`、`answer-spec.md` 打包成 `dist/vibe-learning-chat.zip`，上傳到 claude.ai） |
 | `topic-spec.md` | 開題：新專案建好後，背景的 AI 照它起標題、寫底稿、想接著問的問題 |
 | `schema.md` | 資料目錄、`topic.json`、`data/qa/` 的格式 |
 | `check.mjs` | `node check.mjs <專案目錄>`：查資料格式，再用無頭 Chrome 開啟學習頁，寬螢幕、中等視窗、大螢幕、手機各一次，把各項互動都點一遍 |
