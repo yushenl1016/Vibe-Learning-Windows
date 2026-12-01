@@ -42,7 +42,10 @@ const DEFAULT_LEARNER = '沒有特別說明。當他從零學起：講真概念�
 const WIN = process.platform === 'win32';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const cmd = process.argv[2] ?? '';
-if (cmd === 'run') serve();
+if (cmd === 'run') {
+  if (process.argv[3] === '--log') logToFile();
+  serve();
+}
 else if (cmd === 'stop') await stop();
 else await open(cmd);
 
@@ -73,8 +76,10 @@ async function open(slug) {
   }
   if (!st) {
     fs.mkdirSync(ROOT, { recursive: true });
-    const log = fs.openSync(LOG_FILE, 'a');
-    spawn(process.execPath, [SELF, 'run'], { detached: true, windowsHide: true, stdio: ['ignore', log, log] }).unref();
+    if (!WIN || !startHiddenWin()) {
+      const log = fs.openSync(LOG_FILE, 'a');
+      spawn(process.execPath, [SELF, 'run'], { detached: true, windowsHide: true, stdio: ['ignore', log, log] }).unref();
+    }
     for (let i = 0; i < 50 && !st; i++) {
       await sleep(100);
       st = await status();
@@ -90,6 +95,37 @@ async function open(slug) {
   if (WIN) execFile('rundll32.exe', ['url.dll,FileProtocolHandler', url], () => {});
   else execFile(process.platform === 'darwin' ? 'open' : 'xdg-open', [url], () => {});
   console.log(`Vibe Learning：${url}`);
+}
+
+// Windows：從 Windows PowerShell 5.1 叫起來時（安裝、更新都是），node 會多拿到一個可繼承的管道，
+// 用 spawn 開的服務會一直佔著它，呼叫端（例如 Claude Code 裡跑的更新）就一直等不到結束。
+// 改用 Start-Process 開：它不讓服務繼承任何控制代碼。也因此不能轉向輸出，記錄由服務自己寫（run --log）。
+// 開不成功回傳 false，退回 spawn。
+function startHiddenWin() {
+  try {
+    execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command',
+      'Start-Process -FilePath $env:VL_NODE -ArgumentList ([char]34 + $env:VL_SELF + [char]34 + \' run --log\') -WindowStyle Hidden'],
+    { env: { ...process.env, VL_NODE: process.execPath, VL_SELF: SELF }, stdio: 'ignore', windowsHide: true, timeout: 20000 });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// 服務自己把輸出寫進記錄檔（Windows 用 Start-Process 開的時候）
+function logToFile() {
+  fs.mkdirSync(ROOT, { recursive: true });
+  const fd = fs.openSync(LOG_FILE, 'a');
+  for (const s of [process.stdout, process.stderr]) {
+    s.write = (chunk, enc, cb) => {
+      try { fs.writeSync(fd, typeof chunk === 'string' ? chunk : Buffer.from(chunk)); } catch { /* 記錄寫不進去也不影響服務 */ }
+      const done = typeof enc === 'function' ? enc : cb;
+      if (typeof done === 'function') done();
+      return true;
+    };
+  }
+  // 當掉前的錯誤訊息不經過上面的 write，另外記一筆
+  process.on('uncaughtExceptionMonitor', (e) => { try { fs.writeSync(fd, `${new Date().toISOString()} ${e?.stack || e}\n`); } catch {} });
 }
 
 async function stop(quiet) {

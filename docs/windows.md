@@ -16,7 +16,7 @@
 
 **改到原版檔案的地方**
 
-- `serve.mjs`：`WIN` 常數；背景啟動加 `windowsHide`；開瀏覽器在 Windows 用 `rundll32 url.dll,FileProtocolHandler`；`~` 和檔名的處理認得 `\`；新增 `findClaude()`、`spawnClaude()`、`killTree()`，`startAgent()` 改叫這兩個；系統提示加一句「一律用繁體中文、台灣用語」。
+- `serve.mjs`：`WIN` 常數；背景服務在 Windows 用 `Start-Process` 開（`startHiddenWin()`），服務自己寫記錄檔（`run --log`）。原因：經過 Windows PowerShell 5.1 叫起來時，node 會多拿到一個可繼承的管道，用 `spawn` 開的服務會一直佔著它，呼叫端（例如在 Claude Code 裡跑更新）就一直等不到結束；開瀏覽器在 Windows 用 `rundll32 url.dll,FileProtocolHandler`；`~` 和檔名的處理認得 `\`；新增 `findClaude()`、`spawnClaude()`、`killTree()`，`startAgent()` 改叫這兩個；系統提示加一句「一律用繁體中文、台灣用語」。
 - `setup.mjs`：平台檢查放行 Windows；找 claude、檢查登入、做捷徑、開啟各有 Windows 分支；等服務起來抽成 `waitUp()`。Mac 那一段只是往內縮排，邏輯沒動。
 - `install.sh`：下載來源改成這個分支（`REPO`）。
 - `SKILL.md`、`README.md`、`AGENTS.md`、`package.json`：加上 Windows 的說明。
@@ -108,17 +108,18 @@
 
 7. **放上 GitHub**（先問過使用者再推送）
 
-   這個資料夾還不是 git 倉庫。接上分支的歷史、保留現在的檔案：
+   分支的歷史接在原版 `a3c73c5` 後面（之後才能直接合併原作者的新版）。已經接好、推上去了；換一台電腦從頭來的話，直接 `git clone` 這個分支就好。第一次接的做法是：
 
    ```
    git init -b main
    git remote add origin https://github.com/yushenl1016/Vibe-Learning-Windows.git
-   git fetch origin
-   git reset origin/main
+   git remote add upstream https://github.com/Tasihi89/vibe-learning.git
+   git fetch upstream
+   git reset a3c73c5
    git add -A; git status
    ```
 
-   `git status` 應該只列出上面「改了什麼」裡的檔案。提交後推送，再測一次線上更新：
+   `git status` 應該只列出上面「改了什麼」裡的檔案。圖檔被別的工具存過、只多了中繼資料（例如 C2PA 內容憑證）的，還原成原版再提交。提交後推送，再測一次線上更新（要在幾秒內跑完返回，不能卡住）：
 
    ```
    powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\vibe-learning\install.ps1"
